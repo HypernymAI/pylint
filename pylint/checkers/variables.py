@@ -1826,6 +1826,13 @@ class VariablesChecker(BaseChecker):
             self._type_annotation_names.append(type_annotation.name)
             return
 
+        if isinstance(type_annotation, astroid.Attribute):
+            self._type_annotation_names.extend(
+                annotation.name
+                for annotation in type_annotation.nodes_of_class(astroid.Name)
+            )
+            return
+
         if not isinstance(type_annotation, astroid.Subscript):
             return
 
